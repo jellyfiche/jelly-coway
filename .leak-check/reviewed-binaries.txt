@@ -1,0 +1,2 @@
+4f1dc0a315864de97a1690d97e664752259392ef custom_components/jelly_coway/brand/icon.png
+87d6254145582e9367a6f0fdde8e1ee2f3d5b7e5 custom_components/jelly_coway/brand/icon@2x.png

@@ -15,7 +15,7 @@ AIR_QUALITY_LEVEL = ("000E", "002F")
 PREFILTER_ALERT = "0018"
 MAX2_ALERT = "0019"
 
-MODES = {1: "auto", 2: "sleep", 6: "eco"}  # 0 = a manual speed
+MODES = {1: "smart", 2: "sleep"}  # 0 = a manual speed. The 400S has no other mode (it ignores 6).
 SENSITIVITIES = {1: "sensitive", 2: "moderate", 3: "insensitive"}
 TIMERS = {0: "off", 60: "1_hour", 240: "4_hours", 480: "8_hours"}
 

@@ -1,4 +1,4 @@
-"""Power, three speeds, and the Auto, Sleep and Eco modes."""
+"""Power, three speeds, and the Smart and Sleep modes."""
 
 from __future__ import annotations
 

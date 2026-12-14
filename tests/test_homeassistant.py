@@ -25,7 +25,7 @@ async def test_entities_and_commands(hass, enable_custom_integrations, socket_en
             break
     await hass.async_block_till_done()
     fan = hass.states.get("fan.airmega_400s")
-    assert fan.state == "on" and fan.attributes["preset_mode"] == "auto" and fan.attributes["percentage"] == 33
+    assert fan.state == "on" and fan.attributes["preset_mode"] == "smart" and fan.attributes["percentage"] == 33
     assert hass.states.get("sensor.airmega_400s_pm2_5").state == "7"
     assert hass.states.get("sensor.airmega_400s_pre_filter_life_left").state == "60"
     assert hass.states.get("switch.airmega_400s_lights").state == "on"

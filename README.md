@@ -7,7 +7,7 @@ The purifier cannot be told where its server is. It always asks Google's DNS (8.
 `iocgwo.coway.co.kr` and connects there on port 9090. So your router has to answer that one question
 with Home Assistant's address, and this integration plays the server.
 
-**Status: early.** Tested on one 400S. See "What is proven" below.
+**Status: working on one 400S** (module firmware V0.0.0.13). See "What is proven" below.
 
 ## What you need
 
@@ -37,11 +37,11 @@ Needs Home Assistant 2026.10 or newer and [HACS](https://hacs.xyz).
 
 | Entity | What it is |
 |---|---|
-| Fan | Power, three speeds, and the modes Auto, Sleep and Eco. |
+| Fan | Power, three speeds, and the modes Smart and Sleep. Choosing a speed leaves Smart mode. |
 | Lights | The display and air quality lights, on or off. |
 | Sensor sensitivity | Sensitive, Moderate or Insensitive. |
 | Off timer | Off, 1, 4 or 8 hours. |
-| PM2.5, PM10, Room brightness | When the purifier reports them. |
+| PM10, Room brightness | The 400S measures PM10 only; a PM2.5 entity appears if a unit reports it. |
 | Pre-filter life left, Max2 filter life left | In percent. |
 | Air quality level | The purifier's own grade; 1 is the cleanest. |
 | Pre-filter, Max2 filter | Fine, or needs cleaning / replacing. |
@@ -52,8 +52,12 @@ integration lists every numbered value the purifier has sent, including ones not
 
 ## What is proven
 
-See the release notes of each version: they list what was seen working on a real 400S and what is
-only taken from other projects.
+Seen working on a real 400S: Wi-Fi setup without the app, the DNS redirect, the connection, live PM10 and
+filter readings, power on and off, the three speeds, Smart and Sleep modes, lights, off timer, sensor sensitivity.
+
+Unknown: the meaning of the air quality level's
+scale, a purifier that was never registered with Coway. The purifier accepts only a SHA-1 signed certificate;
+the integration makes one itself.
 
 ## Security
 
@@ -68,5 +72,7 @@ the purifier's protocol.
   400S is set up and how it talks; this integration follows its protocol notes.
 - [scottjg/coway-local](https://github.com/scottjg/coway-local) (MIT) documents the meaning of the
   numbered settings and measurements on newer Coway models, which the 400S shares in part.
+
+- The icon is the one of scottjg/coway-local (MIT).
 
 Not affiliated with Coway.

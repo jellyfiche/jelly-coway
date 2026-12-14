@@ -13,7 +13,7 @@
     "fan": {
       "fan": {
         "state_attributes": {
-          "preset_mode": { "state": { "auto": "Auto", "sleep": "Sleep", "eco": "Eco" } }
+          "preset_mode": { "state": { "smart": "Smart", "sleep": "Sleep" } }
         }
       }
     },
