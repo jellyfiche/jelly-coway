@@ -1,6 +1,6 @@
 {
   "domain": "jelly_coway",
-  "name": "Coway Airmega 400S (local)",
+  "name": "Coway Local",
   "codeowners": ["@jellyfiche"],
   "config_flow": true,
   "documentation": "https://github.com/jellyfiche/jelly-coway",
@@ -9,5 +9,5 @@
   "issue_tracker": "https://github.com/jellyfiche/jelly-coway/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.1.2"
+  "version": "0.1.3"
 }

@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Coway Airmega 400S (local)",
+        "title": "Coway Local",
         "description": "Home Assistant listens for the purifier on this port. The purifier always looks for Coway's server on port 9090, so keep 9090 unless your router redirects it to another port. A purifier appears by itself once it connects.",
         "data": { "port": "Port" }
       }

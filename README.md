@@ -1,7 +1,11 @@
-# Coway Airmega 400S (local)
+# Coway Local
 
 A Home Assistant custom integration for the Coway Airmega 400S (AP-2015E, the model with the WIZnet
 Wi-Fi module). It works on the home network only: no Coway account, no IoCare app, no cloud.
+
+Not the same project as [scottjg/coway-local](https://github.com/scottjg/coway-local), which is also shown as
+"Coway Local" and covers newer Coway models; this one (domain `jelly_coway`) is for the 400S, which that one
+cannot set up.
 
 The purifier cannot be told where its server is. It always asks Google's DNS (8.8.8.8) for
 `iocgwo.coway.co.kr` and connects there on port 9090. So your router has to answer that one question
@@ -29,7 +33,7 @@ Needs Home Assistant 2026.10 or newer and [HACS](https://hacs.xyz).
 
 1. In HACS, open the three-dot menu and choose **Custom repositories**.
 2. Add `https://github.com/jellyfiche/jelly-coway` with the type **Integration**.
-3. Download **Coway Airmega 400S (local)** and restart Home Assistant.
+3. Download **Coway Local** and restart Home Assistant.
 4. **Settings > Devices & services > Add integration**, choose it, keep port 9090.
 5. Restart the purifier (unplug it for ten seconds). It appears by itself when it connects.
 
