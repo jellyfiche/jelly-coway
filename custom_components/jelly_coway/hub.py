@@ -24,6 +24,7 @@ from .protocol import Frame, ProtocolError, encode, receive, write_payload
 LOG = logging.getLogger(__name__)
 
 FIRST_FRAME_TIMEOUT = 15
+HANDSHAKE_TIMEOUT = 15
 REPLY_TIMEOUT = 5
 POLL_SECONDS = 300
 MAX_CONNECTIONS = 8
@@ -85,10 +86,7 @@ class Hub:
             self._handle,
             self._host,
             self._port,
-            ssl=self._ssl,
-            ssl_handshake_timeout=15 if self._ssl else None,
-            ssl_shutdown_timeout=2 if self._ssl else None,
-        )
+        )  # TLS starts inside _handle, so a failed handshake can be logged with its sender
 
     @property
     def port(self) -> int:
@@ -140,6 +138,13 @@ class Hub:
         try:
             if len(self._tasks) > MAX_CONNECTIONS:
                 return
+            if self._ssl is not None:
+                try:
+                    await writer.start_tls(self._ssl, ssl_handshake_timeout=HANDSHAKE_TIMEOUT)
+                except (OSError, TimeoutError) as err:  # ssl.SSLError is an OSError
+                    LOG.warning("TLS handshake with %s failed: %s", peer, str(err) or type(err).__name__)
+                    return
+                LOG.debug("TLS handshake with %s done", peer)
             first = await asyncio.wait_for(receive(reader), timeout=FIRST_FRAME_TIMEOUT)
             if not first.payload.startswith(b"A1000Q"):
                 raise ProtocolError("unexpected first message")

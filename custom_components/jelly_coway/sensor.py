@@ -5,7 +5,14 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import CONCENTRATION_MICROGRAMS_PER_CUBIC_METER, LIGHT_LUX, PERCENTAGE, UnitOfTime
+from homeassistant.const import LIGHT_LUX, PERCENTAGE, UnitOfTime
+
+try:  # newer Home Assistant
+    from homeassistant.const import UnitOfDensity
+
+    MICROGRAMS = UnitOfDensity.MICROGRAMS_PER_CUBIC_METER
+except ImportError:  # older Home Assistant
+    from homeassistant.const import CONCENTRATION_MICROGRAMS_PER_CUBIC_METER as MICROGRAMS
 from homeassistant.helpers.entity import EntityCategory
 
 from .const import AIR_QUALITY_LEVEL, ILLUMINANCE, MAX2_USED, PM10, PM25, PREFILTER_USED, TIMER
@@ -13,8 +20,8 @@ from .entity import CowayEntity, setup_platform
 
 # key: (measurement code, device class, unit, convert "used %" to "remaining %")
 MEASUREMENTS = {
-    "pm25": (PM25, SensorDeviceClass.PM25, CONCENTRATION_MICROGRAMS_PER_CUBIC_METER, False),
-    "pm10": (PM10, SensorDeviceClass.PM10, CONCENTRATION_MICROGRAMS_PER_CUBIC_METER, False),
+    "pm25": (PM25, SensorDeviceClass.PM25, MICROGRAMS, False),
+    "pm10": (PM10, SensorDeviceClass.PM10, MICROGRAMS, False),
     "illuminance": (ILLUMINANCE, SensorDeviceClass.ILLUMINANCE, LIGHT_LUX, False),
     "prefilter_remaining": (PREFILTER_USED, None, PERCENTAGE, True),
     "max2_remaining": (MAX2_USED, None, PERCENTAGE, True),

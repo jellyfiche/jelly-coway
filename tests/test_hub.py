@@ -107,3 +107,20 @@ def test_conversation(tmp_path, accept):
         await hub.stop()
 
     asyncio.run(run())
+
+
+def test_certificate_is_sha1_and_valid(tmp_path):
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding
+
+    server_context(tmp_path)
+    certificate = x509.load_pem_x509_certificate((tmp_path / "server-sha1.crt").read_bytes())
+    assert certificate.signature_algorithm_oid.dotted_string == "1.2.840.113549.1.1.5"
+    digest = hashes.Hash(hashes.SHA1())
+    digest.update(certificate.tbs_certificate_bytes)
+    from cryptography.hazmat.primitives.asymmetric import utils
+
+    certificate.public_key().verify(
+        certificate.signature, digest.finalize(), padding.PKCS1v15(), utils.Prehashed(hashes.SHA1())
+    )
