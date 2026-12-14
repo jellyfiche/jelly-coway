@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "fan": { "fan": { "default": "mdi:air-purifier" } },
+    "switch": { "lights": { "default": "mdi:led-on", "state": { "off": "mdi:led-off" } } },
+    "select": { "sensitivity": { "default": "mdi:tune-variant" }, "timer": { "default": "mdi:timer-outline" } },
+    "sensor": {
+      "prefilter_remaining": { "default": "mdi:air-filter" },
+      "max2_remaining": { "default": "mdi:air-filter" },
+      "air_quality_level": { "default": "mdi:weather-dust" }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Coway Airmega 400S (local)",
+        "description": "Home Assistant listens for the purifier on this port. The purifier always looks for Coway's server on port 9090, so keep 9090 unless your router redirects it to another port. A purifier appears by itself once it connects.",
+        "data": { "port": "Port" }
+      }
+    },
+    "abort": { "single_instance_allowed": "Already set up. New purifiers appear by themselves." }
+  },
+  "entity": {
+    "fan": {
+      "fan": {
+        "state_attributes": {
+          "preset_mode": { "state": { "auto": "Auto", "sleep": "Sleep", "eco": "Eco" } }
+        }
+      }
+    },
+    "switch": { "lights": { "name": "Lights" } },
+    "select": {
+      "sensitivity": {
+        "name": "Sensor sensitivity",
+        "state": { "sensitive": "Sensitive", "moderate": "Moderate", "insensitive": "Insensitive" }
+      },
+      "timer": {
+        "name": "Off timer",
+        "state": { "off": "Off", "1_hour": "1 hour", "4_hours": "4 hours", "8_hours": "8 hours" }
+      }
+    },
+    "sensor": {
+      "pm25": { "name": "PM2.5" },
+      "pm10": { "name": "PM10" },
+      "illuminance": { "name": "Room brightness" },
+      "prefilter_remaining": { "name": "Pre-filter life left" },
+      "max2_remaining": { "name": "Max2 filter life left" },
+      "air_quality_level": { "name": "Air quality level" },
+      "timer_remaining": { "name": "Off timer time left" },
+      "last_seen": { "name": "Last message" }
+    },
+    "binary_sensor": {
+      "prefilter_alert": { "name": "Pre-filter", "state": { "on": "Needs cleaning", "off": "Fine" } },
+      "max2_alert": { "name": "Max2 filter", "state": { "on": "Needs replacing", "off": "Fine" } },
+      "connection": { "name": "Connection" }
+    }
+  }
+}
